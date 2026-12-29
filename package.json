@@ -1,0 +1,85 @@
+{
+  "name": "pdf-browser",
+  "version": "0.0.1",
+  "description": "In-browser PDF viewer and true in-place PDF text & form editor (framework-agnostic core + React UI)",
+  "keywords": [
+    "pdf",
+    "pdf-viewer",
+    "pdf-editor",
+    "pdf-edit",
+    "in-place",
+    "pdfjs",
+    "pdf-lib",
+    "react",
+    "browser",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alienmind/pdf-browser.git"
+  },
+  "homepage": "https://github.com/alienmind/pdf-browser#readme",
+  "bugs": {
+    "url": "https://github.com/alienmind/pdf-browser/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./embed": {
+      "types": "./dist/embed/index.d.ts",
+      "import": "./dist/embed/index.js"
+    },
+    "./styles.css": "./dist/react/FileViewer.css"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/react/FileViewer.css','dist/react/FileViewer.css')\"",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/pdfEdit.test.ts",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
